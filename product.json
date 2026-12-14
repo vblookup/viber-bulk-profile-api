@@ -2,7 +2,7 @@
   "name": "Viber Number Profile API",
   "brand": "VB Lookup",
   "repository": "vblookup/viber-bulk-profile-api",
-  "description": "Retrieve available Viber profile fields for a list of numbers.",
+  "description": "Viber profile reports for phone files. Interpret optional profile fields, activity days and avatar estimates.",
   "official_site": "https://vblookup.com",
   "canonical_docs": "https://vblookup.com/api-docs",
   "base_url": "https://api.vblookup.com",
@@ -31,7 +31,7 @@
       "name": "Viber Bulk Number Profile",
       "mode": "bulk",
       "input": "phone",
-      "landing_page": "https://vblookup.com/products/viber_profile_batch",
+      "landing_page": "https://vblookup.com/products/viber_profile",
       "fields": [
         "identifier",
         "registered",
@@ -53,5 +53,5 @@
   ],
   "pricing_url": "https://vblookup.com/pricing",
   "license": "MIT",
-  "last_reviewed": "2026-11-30"
+  "last_reviewed": "2026-12-14"
 }

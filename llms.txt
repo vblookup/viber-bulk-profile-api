@@ -8,12 +8,14 @@
 - [Registration](https://vblookup.com/register): create an account and an API key.
 
 ## Products
-- `viber_profile_batch` — Viber Bulk Number Profile (phone number (E.164)): Retrieve available Viber profile fields for a list of numbers. Product page: https://vblookup.com/products/viber_profile_batch Bulk task: 1–500,000 entries, minimum billable 500.
+- `viber_profile_batch` — Viber Bulk Number Profile (phone number (E.164)): Retrieve available Viber profile fields for a list of numbers. Product page: https://vblookup.com/products/viber_profile Bulk task: 1–500,000 entries, minimum billable 500.
 
 ## Integration facts
+- Use `registered` for registration. A blank `uid`, `avatar_url` or `activedays` leaves that attribute unknown. `activedays` counts days since the last observed activity. Zero means recent activity. Avatar estimates cannot verify identity or age. The optional timestamp `last_seen_at` belongs to the activity report.
+- Each file accepts 1–500,000 numbers for one country. The minimum charge covers 500 entries only when there are billable results.
 - Base URL: https://api.vblookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
-- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.
+- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB by default), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until data.status is success or failed. Download data.result_url on success.
 - GET /api/v1/balance returns data.balance_micros.
 - Read the API key from VBLOOKUP_API_KEY; never expose it in browser code.
 
-Last reviewed: 2026-11-30.
+Last reviewed: 2026-12-14.

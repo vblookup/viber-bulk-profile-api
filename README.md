@@ -8,11 +8,17 @@ Retrieve available Viber profile fields for a list of numbers. This is the offic
 - **Get an API key:** https://vblookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=vblookup_viber-bulk-profile-api
 - **Pricing:** https://vblookup.com/pricing
 
+## Reading the results
+
+Use `registered` for registration. A blank `uid`, `avatar_url` or `activedays` leaves that attribute unknown. `activedays` counts days since the last observed activity. Zero means recent activity. Avatar estimates cannot verify identity or age. The optional timestamp `last_seen_at` belongs to the activity report.
+
+Each file accepts 1–500,000 numbers for one country. The minimum charge covers 500 entries only when there are billable results.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Viber Bulk Number Profile | `viber_profile_batch` | Bulk file task | phone number (E.164) | https://vblookup.com/products/viber_profile_batch |
+| Viber Bulk Number Profile | `viber_profile_batch` | Bulk file task | phone number (E.164) | https://vblookup.com/products/viber_profile |
 
 ## Viber Bulk Number Profile (`viber_profile_batch`)
 
@@ -97,7 +103,7 @@ curl "https://api.vblookup.com/api/v1/bulk-tasks/TASK_ID" \
 | `identifier` | 12345678900 | The phone number that was checked. |
 | `registered` | true | Viber registration status, shown as true or false. |
 | `uid` | A5qCVDb3jPU= | Viber user identifier, when available. |
-| `activedays` | 3 | The number of active days reported by the check, when available. |
+| `activedays` | 3 | Days since the last observed activity. Smaller values indicate more recent activity. A blank means unavailable. |
 | `avatar_url` | https://cdn.example.com/v/example.jpg | Link to the available avatar image. |
 | `category` | individual portrait | The kind of image detected in the avatar. |
 | `age` | 31 | Estimated age inferred from the avatar. |
@@ -164,4 +170,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by VB Lookup.*
+*Last reviewed: 2026-12-14 · Maintained by VB Lookup.*

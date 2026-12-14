@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: VB Lookup Viber Number Profile API
-  version: '2026-11-30'
+  version: '2026-12-14'
   description: Official VB Lookup contract for viber_profile_batch.
   contact:
     url: https://vblookup.com/api-docs
@@ -14,7 +14,7 @@ x-products:
   name: Viber Bulk Number Profile
   mode: bulk
   input: phone
-  landing_page: https://vblookup.com/products/viber_profile_batch
+  landing_page: https://vblookup.com/products/viber_profile
   fields:
   - identifier
   - registered
